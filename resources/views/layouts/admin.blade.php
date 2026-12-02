@@ -63,6 +63,158 @@
             filter: brightness(0) invert(1);
             opacity: 1 !important;
         }
+
+        /* Enhanced sidebar grouping & pill-style active highlights */
+        .aside-menu .menu-nav > .menu-section {
+            margin: 16px 0 4px 0 !important;
+            padding: 0 20px !important;
+            height: 28px !important;
+        }
+
+        .aside-menu .menu-nav > .menu-section .menu-text {
+            font-size: 11px !important;
+            font-weight: 600 !important;
+            letter-spacing: 0.9px !important;
+            color: #646884 !important;
+        }
+
+        /* Top-level links */
+        .aside-menu .menu-nav > .menu-item > .menu-link {
+            padding: 9px 12px !important;
+            margin: 3px 12px !important;
+            border-radius: 10px !important;
+            border: 1px solid transparent !important;
+            transition: all 0.2s ease !important;
+        }
+
+        .aside-menu .menu-nav > .menu-item > .menu-link .menu-icon {
+            flex: 0 0 32px !important;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: inline-flex !important;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            transition: background 0.2s ease;
+        }
+
+        .aside-menu .menu-nav > .menu-item > .menu-link .menu-icon svg {
+            width: 19px !important;
+            height: 19px !important;
+            margin-left: 0 !important;
+        }
+
+        .aside-menu .menu-nav > .menu-item > .menu-link .menu-text,
+        .aside-menu .menu-nav > .menu-item .menu-submenu .menu-item > .menu-link .menu-text {
+            font-size: 13px !important;
+            white-space: nowrap !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+        }
+
+        /* Compact right badges */
+        .aside-menu .menu-nav .menu-link .menu-label {
+            padding-left: 6px !important;
+            flex-shrink: 0;
+        }
+
+        .aside-menu .menu-nav .menu-link .menu-label .label {
+            border-radius: 6px !important;
+            padding: 2px 7px !important;
+            font-size: 11px !important;
+            line-height: 1.3 !important;
+            height: auto !important;
+        }
+
+        .aside-menu .menu-nav > .menu-item > .menu-link .menu-arrow {
+            flex: 0 0 14px !important;
+            text-align: right;
+        }
+
+        /* Open / active parent dropdown card (like Screenshot 2) */
+        .aside-menu .menu-nav > .menu-item.menu-item-open > .menu-link,
+        .aside-menu .menu-nav > .menu-item.menu-item-here > .menu-link {
+            background: rgba(255, 255, 255, 0.03) !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+        }
+
+        .aside-menu .menu-nav > .menu-item.menu-item-open > .menu-link .menu-icon,
+        .aside-menu .menu-nav > .menu-item.menu-item-here > .menu-link .menu-icon,
+        .aside-menu .menu-nav > .menu-item.menu-item-active > .menu-link .menu-icon {
+            background: rgba(54, 153, 255, 0.16) !important;
+        }
+
+        .aside-menu .menu-nav > .menu-item.menu-item-open > .menu-link .menu-text,
+        .aside-menu .menu-nav > .menu-item.menu-item-here > .menu-link .menu-text {
+            color: #ffffff !important;
+            font-weight: 600 !important;
+        }
+
+        .aside-menu .menu-nav > .menu-item.menu-item-open > .menu-link .menu-arrow,
+        .aside-menu .menu-nav > .menu-item.menu-item-here > .menu-link .menu-arrow {
+            color: #3699FF !important;
+        }
+
+        .aside-menu .menu-nav > .menu-item.menu-item-here > .menu-link .menu-icon.svg-icon svg g [fill],
+        .aside-menu .menu-nav > .menu-item.menu-item-open > .menu-link .menu-icon.svg-icon svg g [fill],
+        .aside-menu .menu-nav > .menu-item.menu-item-active > .menu-link .menu-icon.svg-icon svg g [fill] {
+            fill: #3699FF !important;
+        }
+
+        /* Submenu links */
+        .aside-menu .menu-nav > .menu-item .menu-submenu .menu-subnav {
+            padding: 4px 0 !important;
+        }
+
+        .aside-menu .menu-nav > .menu-item .menu-submenu .menu-item > .menu-link {
+            padding: 8px 12px 8px 14px !important;
+            margin: 3px 12px 3px 20px !important;
+            min-height: 38px !important;
+            border-radius: 10px !important;
+            border: 1px solid transparent !important;
+            transition: all 0.2s ease !important;
+        }
+
+        .aside-menu .menu-nav > .menu-item .menu-submenu .menu-item > .menu-link .menu-bullet {
+            flex: 0 0 18px !important;
+        }
+
+        .aside-menu .menu-nav > .menu-item .menu-submenu .menu-item > .menu-link .menu-bullet.menu-bullet-dot > span {
+            width: 5px !important;
+            height: 5px !important;
+            background-color: #6c6f93 !important;
+            transition: all 0.2s ease;
+        }
+
+        /* Active pill highlight (both top-level & submenu) */
+        .aside-menu .menu-nav > .menu-item.menu-item-active > .menu-link,
+        .aside-menu .menu-nav > .menu-item .menu-submenu .menu-item.menu-item-active > .menu-link {
+            background: linear-gradient(90deg, rgba(54, 153, 255, 0.28) 0%, rgba(54, 153, 255, 0.08) 100%) !important;
+            border: 1px solid rgba(54, 153, 255, 0.55) !important;
+            border-left: 4px solid #38b6ff !important;
+            box-shadow: 0 4px 14px rgba(24, 128, 240, 0.22) !important;
+        }
+
+        .aside-menu .menu-nav > .menu-item.menu-item-active > .menu-link .menu-text,
+        .aside-menu .menu-nav > .menu-item .menu-submenu .menu-item.menu-item-active > .menu-link .menu-text {
+            color: #ffffff !important;
+            font-weight: 600 !important;
+        }
+
+        .aside-menu .menu-nav > .menu-item .menu-submenu .menu-item.menu-item-active > .menu-link .menu-bullet.menu-bullet-dot > span {
+            width: 9px !important;
+            height: 9px !important;
+            background-color: #3b9eff !important;
+            box-shadow: 0 0 8px rgba(59, 158, 255, 0.85);
+        }
+
+        /* Hover states */
+        .aside-menu .menu-nav > .menu-item:not(.menu-item-open):not(.menu-item-here):not(.menu-item-active):hover > .menu-link,
+        .aside-menu .menu-nav > .menu-item .menu-submenu .menu-item:not(.menu-item-active):hover > .menu-link {
+            background-color: rgba(255, 255, 255, 0.04) !important;
+        }
     </style>
     @stack('styles')
 </head>
@@ -157,6 +309,40 @@
                     <!--begin::Menu Container-->
                     <div id="kt_aside_menu" class="aside-menu my-4" data-menu-vertical="1" data-menu-scroll="1"
                         data-menu-dropdown-timeout="500">
+                        @php
+                            $bookingsActive = request()->routeIs('admin.appointments*')
+                                || request()->routeIs('admin.special.appointments*')
+                                || request()->routeIs('admin.tasheer.appointments*')
+                                || request()->routeIs('admin.navtech.appointments*')
+                                || request()->routeIs('admin.softskill.appointments*')
+                                || request()->routeIs('admin.checkResults*');
+
+                            $bookingsNewTotal = ($wafid_new ?? 0)
+                                + ($special_new ?? 0)
+                                + ($tasheer_new ?? 0)
+                                + ($navtech_new ?? 0)
+                                + ($softskill_new ?? 0)
+                                + ($medical_new ?? 0);
+
+                            $inquiriesActive = request()->routeIs('admin.contacts*')
+                                || request()->routeIs('admin.reviews.*');
+
+                            $inquiriesNewTotal = ($contact_new ?? 0) + ($reviews_pending ?? 0);
+
+                            $contentActive = request()->routeIs('admin.medical_centers*')
+                                || request()->routeIs('admin.city_media*')
+                                || request()->routeIs('admin.blog.categories*')
+                                || request()->routeIs('admin.blogs*')
+                                || request()->routeIs('admin.faqs*')
+                                || request()->routeIs('admin.banners*');
+
+                            $settingsActive = request()->routeIs('admin.fees*')
+                                || request()->routeIs('admin.payment.methods*')
+                                || request()->routeIs('admin.settings*')
+                                || request()->routeIs('admin.analytics*')
+                                || request()->routeIs('admin.queue.*');
+                        @endphp
+
                         <!--begin::Menu Nav-->
                         <ul class="menu-nav">
                             <!-- ========================================================= -->
@@ -183,131 +369,141 @@
                             </li>
 
                             <!-- ========================================================= -->
-                            <!-- SECTION: VISA & APPOINTMENTS -->
+                            <!-- SECTION: MANAGEMENT -->
                             <!-- ========================================================= -->
                             <li class="menu-section">
-                                <h4 class="menu-text">Visa & Appointments</h4>
+                                <h4 class="menu-text">Management</h4>
                                 <i class="menu-icon ki ki-bold-more-hor icon-md"></i>
                             </li>
 
-                            <!-- Wafid Appointments -->
-                            <li class="menu-item menu-item-submenu {{ request()->routeIs('admin.appointments*') ? 'menu-item-active' : '' }}"
+                            <!-- Website Bookings Dropdown -->
+                            <li class="menu-item menu-item-submenu {{ $bookingsActive ? 'menu-item-open menu-item-here' : '' }}"
                                 aria-haspopup="true" data-menu-toggle="hover">
-                                <a href="{{ route('admin.appointments') }}" class="menu-link menu-toggle">
+                                <a href="javascript:;" class="menu-link menu-toggle">
                                     <span class="svg-icon menu-icon">
-                                        <img src="{{ asset('assets/public/images/wafid-logo.svg') }}" alt="Wafid" class="menu-icon-logo">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px"
+                                            viewBox="0 0 24 24" version="1.1">
+                                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                                <rect x="0" y="0" width="24" height="24" />
+                                                <path
+                                                    d="M5,4 L19,4 C20.1045695,4 21,4.8954305 21,6 L21,18 C21,19.1045695 20.1045695,20 19,20 L5,20 C3.8954305,20 3,19.1045695 3,18 L3,6 C3,4.8954305 3.8954305,4 5,4 Z"
+                                                    fill="#000000" opacity="0.3" />
+                                                <path
+                                                    d="M7,9 L17,9 L17,11 L7,11 L7,9 Z M7,13 L13,13 L13,15 L7,15 L7,13 Z"
+                                                    fill="#000000" />
+                                            </g>
+                                        </svg>
                                     </span>
-                                    <span class="menu-text">Wafid Appointments</span>
-                                    @if($wafid_new > 0)
+                                    <span class="menu-text">Website Bookings</span>
+                                    @if($bookingsNewTotal > 0)
                                         <span class="menu-label">
-                                            <span
-                                                class="label label-danger label-inline font-weight-bold">{{ $wafid_new }}</span>
+                                            <span class="label label-danger label-inline font-weight-bold">{{ $bookingsNewTotal }}</span>
                                         </span>
                                     @endif
+                                    <i class="menu-arrow"></i>
                                 </a>
+                                <div class="menu-submenu">
+                                    <i class="menu-arrow"></i>
+                                    <ul class="menu-subnav">
+                                        <li class="menu-item menu-item-parent" aria-haspopup="true">
+                                            <span class="menu-link">
+                                                <span class="menu-text">Website Bookings</span>
+                                            </span>
+                                        </li>
+
+                                        <!-- Wafid Appointments -->
+                                        <li class="menu-item {{ request()->routeIs('admin.appointments*') ? 'menu-item-active' : '' }}"
+                                            aria-haspopup="true">
+                                            <a href="{{ route('admin.appointments') }}" class="menu-link">
+                                                <i class="menu-bullet menu-bullet-dot"><span></span></i>
+                                                <span class="menu-text">Wafid Appointments</span>
+                                                @if($wafid_new > 0)
+                                                    <span class="menu-label">
+                                                        <span class="label label-danger label-inline font-weight-bold">{{ $wafid_new }}</span>
+                                                    </span>
+                                                @endif
+                                            </a>
+                                        </li>
+
+                                        <!-- Special Appointments -->
+                                        <li class="menu-item {{ request()->routeIs('admin.special.appointments*') ? 'menu-item-active' : '' }}"
+                                            aria-haspopup="true">
+                                            <a href="{{ route('admin.special.appointments') }}" class="menu-link">
+                                                <i class="menu-bullet menu-bullet-dot"><span></span></i>
+                                                <span class="menu-text">Special Appointments</span>
+                                                @if($special_new > 0)
+                                                    <span class="menu-label">
+                                                        <span class="label label-danger label-inline font-weight-bold">{{ $special_new }}</span>
+                                                    </span>
+                                                @endif
+                                            </a>
+                                        </li>
+
+                                        <!-- Tasheer Appointments -->
+                                        <li class="menu-item {{ request()->routeIs('admin.tasheer.appointments*') ? 'menu-item-active' : '' }}"
+                                            aria-haspopup="true">
+                                            <a href="{{ route('admin.tasheer.appointments') }}" class="menu-link">
+                                                <i class="menu-bullet menu-bullet-dot"><span></span></i>
+                                                <span class="menu-text">Tasheer Appointments</span>
+                                                @if($tasheer_new > 0)
+                                                    <span class="menu-label">
+                                                        <span class="label label-danger label-inline font-weight-bold">{{ $tasheer_new }}</span>
+                                                    </span>
+                                                @endif
+                                            </a>
+                                        </li>
+
+                                        <!-- NAVTTC Appointments -->
+                                        <li class="menu-item {{ request()->routeIs('admin.navtech.appointments*') ? 'menu-item-active' : '' }}"
+                                            aria-haspopup="true">
+                                            <a href="{{ route('admin.navtech.appointments') }}" class="menu-link">
+                                                <i class="menu-bullet menu-bullet-dot"><span></span></i>
+                                                <span class="menu-text">NAVTTC Appointments</span>
+                                                @if($navtech_new > 0)
+                                                    <span class="menu-label">
+                                                        <span class="label label-danger label-inline font-weight-bold">{{ $navtech_new }}</span>
+                                                    </span>
+                                                @endif
+                                            </a>
+                                        </li>
+
+                                        <!-- Soft Skill Certificates -->
+                                        <li class="menu-item {{ request()->routeIs('admin.softskill.appointments*') ? 'menu-item-active' : '' }}"
+                                            aria-haspopup="true">
+                                            <a href="{{ route('admin.softskill.appointments') }}" class="menu-link">
+                                                <i class="menu-bullet menu-bullet-dot"><span></span></i>
+                                                <span class="menu-text">Soft Skill Certificates</span>
+                                                @if($softskill_new > 0)
+                                                    <span class="menu-label">
+                                                        <span class="label label-danger label-inline font-weight-bold">{{ $softskill_new }}</span>
+                                                    </span>
+                                                @endif
+                                            </a>
+                                        </li>
+
+                                        <!-- Medical Results Requests -->
+                                        <li class="menu-item {{ request()->routeIs('admin.checkResults*') ? 'menu-item-active' : '' }}"
+                                            aria-haspopup="true">
+                                            <a href="{{ route('admin.checkResults') }}" class="menu-link">
+                                                <i class="menu-bullet menu-bullet-dot"><span></span></i>
+                                                <span class="menu-text">Medical Results</span>
+                                                @if($medical_new > 0)
+                                                    <span class="menu-label">
+                                                        <span class="label label-danger label-inline font-weight-bold">{{ $medical_new }}</span>
+                                                    </span>
+                                                @endif
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
                             </li>
 
-                            <!-- Special Appointments -->
-                            <li class="menu-item menu-item-submenu {{ request()->routeIs('admin.special.appointments*') ? 'menu-item-active' : '' }}"
+                            <!-- Inquiries & Reviews Dropdown -->
+                            <li class="menu-item menu-item-submenu {{ $inquiriesActive ? 'menu-item-open menu-item-here' : '' }}"
                                 aria-haspopup="true" data-menu-toggle="hover">
-                                <a href="{{ route('admin.special.appointments') }}" class="menu-link menu-toggle">
+                                <a href="javascript:;" class="menu-link menu-toggle">
                                     <span class="svg-icon menu-icon">
-                                        <img src="{{ asset('assets/public/images/wafid-logo.svg') }}" alt="Wafid Choice" class="menu-icon-logo">
-                                    </span>
-                                    <span class="menu-text">Special Appointments</span>
-                                    @if($special_new > 0)
-                                        <span class="menu-label">
-                                            <span
-                                                class="label label-danger label-inline font-weight-bold">{{ $special_new }}</span>
-                                        </span>
-                                    @endif
-                                </a>
-                            </li>
-
-                            <!-- Tasheer Appointments -->
-                            <li class="menu-item menu-item-submenu {{ request()->routeIs('admin.tasheer.appointments*') ? 'menu-item-active' : '' }}"
-                                aria-haspopup="true" data-menu-toggle="hover">
-                                <a href="{{ route('admin.tasheer.appointments') }}" class="menu-link menu-toggle">
-                                    <span class="svg-icon menu-icon">
-                                        <img src="{{ asset('assets/public/images/tasheer-logo.png') }}" alt="Tasheer" class="menu-icon-logo">
-                                    </span>
-                                    <span class="menu-text">Tasheer Appointments</span>
-                                    @if($tasheer_new > 0)
-                                        <span class="menu-label">
-                                            <span
-                                                class="label label-danger label-inline font-weight-bold">{{ $tasheer_new }}</span>
-                                        </span>
-                                    @endif
-                                </a>
-                            </li>
-
-                            <!-- NAVTTC Appointments -->
-                            <li class="menu-item menu-item-submenu {{ request()->routeIs('admin.navtech.appointments*') ? 'menu-item-active' : '' }}"
-                                aria-haspopup="true" data-menu-toggle="hover">
-                                <a href="{{ route('admin.navtech.appointments') }}" class="menu-link menu-toggle">
-                                    <span class="svg-icon menu-icon">
-                                        <img src="{{ asset('assets/public/images/navttc-logo.png') }}" alt="NAVTTC" class="menu-icon-logo">
-                                    </span>
-                                    <span class="menu-text">NAVTTC Appointments</span>
-                                    @if($navtech_new > 0)
-                                        <span class="menu-label">
-                                            <span
-                                                class="label label-danger label-inline font-weight-bold">{{ $navtech_new }}</span>
-                                        </span>
-                                    @endif
-                                </a>
-                            </li>
-
-                            <!-- ========================================================= -->
-                            <!-- SECTION: REQUESTS & CERTIFICATES -->
-                            <!-- ========================================================= -->
-                            <li class="menu-section">
-                                <h4 class="menu-text">Requests & Certificates</h4>
-                                <i class="menu-icon ki ki-bold-more-hor icon-md"></i>
-                            </li>
-
-                            <!-- Medical Results Requests -->
-                            <li class="menu-item menu-item-submenu {{ request()->routeIs('admin.checkResults*') ? 'menu-item-active' : '' }}"
-                                aria-haspopup="true" data-menu-toggle="hover">
-                                <a href="{{ route('admin.checkResults') }}" class="menu-link menu-toggle">
-                                    <span class="svg-icon menu-icon">
-                                        <img src="{{ asset('assets/public/images/wafid-logo.svg') }}" alt="Medical Results" class="menu-icon-logo">
-                                    </span>
-                                    <span class="menu-text">Medical Results</span>
-                                    @if($medical_new > 0)
-                                        <span class="menu-label">
-                                            <span
-                                                class="label label-danger label-inline font-weight-bold">{{ $medical_new }}</span>
-                                        </span>
-                                    @endif
-                                </a>
-                            </li>
-
-                            <!-- Soft Skill Certificates -->
-                            <li class="menu-item menu-item-submenu {{ request()->routeIs('admin.softskill.appointments*') ? 'menu-item-active' : '' }}"
-                                aria-haspopup="true" data-menu-toggle="hover">
-                                <a href="{{ route('admin.softskill.appointments') }}" class="menu-link menu-toggle">
-                                    <span class="svg-icon menu-icon">
-                                        <img src="{{ asset('assets/public/images/soft-skill-logo.png') }}" alt="Soft Skills" class="menu-icon-logo">
-                                    </span>
-                                    <span class="menu-text">Soft Skill Certificates</span>
-                                    @if($softskill_new > 0)
-                                        <span class="menu-label">
-                                            <span
-                                                class="label label-danger label-inline font-weight-bold">{{ $softskill_new }}</span>
-                                        </span>
-                                    @endif
-                                </a>
-                            </li>
-
-                            <!-- Contact Inquiries -->
-                            <li class="menu-item {{ request()->routeIs('admin.contacts') ? 'menu-item-active' : '' }}"
-                                aria-haspopup="true">
-                                <a href="{{ route('admin.contacts')}}" class="menu-link">
-                                    <span class="svg-icon menu-icon">
-                                        <!-- Mail Icon -->
-                                        <svg xmlns="http://www.w3.org/2000/svg"
-                                            xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px"
                                             viewBox="0 0 24 24" version="1.1">
                                             <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
                                                 <rect x="0" y="0" width="24" height="24" />
@@ -318,97 +514,58 @@
                                             </g>
                                         </svg>
                                     </span>
-                                    <span class="menu-text">Contact Inquiries</span>
-                                    @if($contact_new > 0)
+                                    <span class="menu-text">Inquiries &amp; Reviews</span>
+                                    @if($inquiriesNewTotal > 0)
                                         <span class="menu-label">
-                                            <span
-                                                class="label label-danger label-inline font-weight-bold">{{ $contact_new }}</span>
+                                            <span class="label label-danger label-inline font-weight-bold">{{ $inquiriesNewTotal }}</span>
                                         </span>
                                     @endif
+                                    <i class="menu-arrow"></i>
                                 </a>
+                                <div class="menu-submenu">
+                                    <i class="menu-arrow"></i>
+                                    <ul class="menu-subnav">
+                                        <li class="menu-item menu-item-parent" aria-haspopup="true">
+                                            <span class="menu-link">
+                                                <span class="menu-text">Inquiries &amp; Reviews</span>
+                                            </span>
+                                        </li>
+
+                                        <!-- Contact Inquiries -->
+                                        <li class="menu-item {{ request()->routeIs('admin.contacts*') ? 'menu-item-active' : '' }}"
+                                            aria-haspopup="true">
+                                            <a href="{{ route('admin.contacts') }}" class="menu-link">
+                                                <i class="menu-bullet menu-bullet-dot"><span></span></i>
+                                                <span class="menu-text">Contact Inquiries</span>
+                                                @if($contact_new > 0)
+                                                    <span class="menu-label">
+                                                        <span class="label label-danger label-inline font-weight-bold">{{ $contact_new }}</span>
+                                                    </span>
+                                                @endif
+                                            </a>
+                                        </li>
+
+                                        <!-- Service Reviews -->
+                                        <li class="menu-item {{ request()->routeIs('admin.reviews.*') ? 'menu-item-active' : '' }}"
+                                            aria-haspopup="true">
+                                            <a href="{{ route('admin.reviews.index') }}" class="menu-link">
+                                                <i class="menu-bullet menu-bullet-dot"><span></span></i>
+                                                <span class="menu-text">Service Reviews</span>
+                                                @if($reviews_pending > 0)
+                                                    <span class="menu-label">
+                                                        <span class="label label-warning label-inline font-weight-bold">{{ $reviews_pending }}</span>
+                                                    </span>
+                                                @endif
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
                             </li>
 
-                            <!-- Service Reviews -->
-                            <li class="menu-item {{ request()->routeIs('admin.reviews.*') ? 'menu-item-active' : '' }}" aria-haspopup="true">
-                                <a href="{{ route('admin.reviews.index') }}" class="menu-link">
-                                    <span class="svg-icon menu-icon">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
-                                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                                                <rect x="0" y="0" width="24" height="24"/>
-                                                <path d="M12,17.5 L6.5,21 L8,14.5 L3,10 L9.5,9.5 L12,3.5 L14.5,9.5 L21,10 L16,14.5 L17.5,21 Z" fill="#000000"/>
-                                            </g>
-                                        </svg>
-                                    </span>
-                                    <span class="menu-text">Service Reviews</span>
-                                    @if($reviews_pending > 0)
-                                        <span class="menu-label">
-                                            <span class="label label-warning label-inline font-weight-bold">{{ $reviews_pending }}</span>
-                                        </span>
-                                    @endif
-                                </a>
-                            </li>
-
-                            
-
-                            <li class="menu-section">
-                                <h4 class="menu-text">Medical Centers</h4>
-                                <i class="menu-icon ki ki-bold-more-hor icon-md"></i>
-                            </li>
-
-                            <!-- Medical Centers -->
-                            <li class="menu-item {{ (request()->routeIs('admin.medical_centers*') || request()->routeIs('admin.city_media*')) ? 'menu-item-active' : '' }}"
-                                aria-haspopup="true">
-                                <a href="{{ route('admin.medical_centers.index') }}" class="menu-link">
-                                    <span class="svg-icon menu-icon">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px"
-                                            viewBox="0 0 24 24" version="1.1">
-                                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                                                <rect x="0" y="0" width="24" height="24" />
-                                                <path
-                                                    d="M5,21 L19,21 C19.5522847,21 20,20.5522847 20,20 L20,8 L18,8 L18,20 L6,20 L6,5 L11,5 L11,3 L5,3 C4.44771525,3 4,3.44771525 4,4 L4,20 C4,20.5522847 4.44771525,21 5,21 Z"
-                                                    fill="#000000" opacity="0.3" />
-                                                <path d="M14,3 L14,7 C14,7.55228475 14.4477153,8 15,8 L19,8 L14,3 Z"
-                                                    fill="#000000" />
-                                                <path
-                                                    d="M11,11 L13,11 L13,13 L15,13 L15,15 L13,15 L13,17 L11,17 L11,15 L9,15 L9,13 L11,13 L11,11 Z"
-                                                    fill="#000000" />
-                                            </g>
-                                        </svg>
-                                    </span>
-                                    <span class="menu-text">Medical Centers</span>
-                                </a>
-                            </li>
-
-
-                            <li class="menu-section">
-                                <h4 class="menu-text">Blogs Management</h4>
-                                <i class="menu-icon ki ki-bold-more-hor icon-md"></i>
-                            </li>
-
-                            <!-- Blog Categories -->
-                            <li class="menu-item {{ request()->routeIs('admin.blog.categories*') ? 'menu-item-active' : '' }}"
-                                aria-haspopup="true">
-                                <a href="{{ route('admin.blog.categories') }}" class="menu-link">
-                                    <span class="svg-icon menu-icon">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px"
-                                            viewBox="0 0 24 24" version="1.1">
-                                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                                                <rect x="0" y="0" width="24" height="24" />
-                                                <rect fill="#000000" x="4" y="4" width="7" height="7" rx="1.5" />
-                                                <path
-                                                    d="M5.5,13 L9.5,13 C10.3284271,13 11,13.6715729 11,14.5 L11,18.5 C11,19.3284271 10.3284271,20 9.5,20 L5.5,20 C4.67157288,20 4,19.3284271 4,18.5 L4,14.5 C4,13.6715729 4.67157288,13 5.5,13 Z M14.5,4 L18.5,4 C19.3284271,4 20,4.67157288 20,5.5 L20,9.5 C20,10.3284271 19.3284271,11 18.5,11 L14.5,11 C13.6715729,11 13,10.3284271 13,9.5 L13,5.5 C13,4.67157288 13.6715729,4 14.5,4 Z M14.5,13 L18.5,13 C19.3284271,13 20,13.6715729 20,14.5 L20,18.5 C20,19.3284271 19.3284271,20 18.5,20 L14.5,20 C13.6715729,20 13,19.3284271 13,18.5 L13,14.5 C13,13.6715729 13.6715729,13 14.5,13 Z"
-                                                    fill="#000000" opacity="0.3" />
-                                            </g>
-                                        </svg>
-                                    </span>
-                                    <span class="menu-text">Categories</span>
-                                </a>
-                            </li>
-
-                            <!-- Blogs -->
-                            <li class="menu-item {{ request()->routeIs('admin.blogs*') ? 'menu-item-active' : '' }}"
-                                aria-haspopup="true">
-                                <a href="{{ route('admin.blogs.index') }}" class="menu-link">
+                            <!-- Content & Directory Dropdown -->
+                            <li class="menu-item menu-item-submenu {{ $contentActive ? 'menu-item-open menu-item-here' : '' }}"
+                                aria-haspopup="true" data-menu-toggle="hover">
+                                <a href="javascript:;" class="menu-link menu-toggle">
                                     <span class="svg-icon menu-icon">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px"
                                             viewBox="0 0 24 24" version="1.1">
@@ -423,40 +580,70 @@
                                             </g>
                                         </svg>
                                     </span>
-                                    <span class="menu-text">Blogs</span>
+                                    <span class="menu-text">Content &amp; Directory</span>
+                                    <i class="menu-arrow"></i>
                                 </a>
+                                <div class="menu-submenu">
+                                    <i class="menu-arrow"></i>
+                                    <ul class="menu-subnav">
+                                        <li class="menu-item menu-item-parent" aria-haspopup="true">
+                                            <span class="menu-link">
+                                                <span class="menu-text">Content &amp; Directory</span>
+                                            </span>
+                                        </li>
+
+                                        <!-- Medical Centers -->
+                                        <li class="menu-item {{ (request()->routeIs('admin.medical_centers*') || request()->routeIs('admin.city_media*')) ? 'menu-item-active' : '' }}"
+                                            aria-haspopup="true">
+                                            <a href="{{ route('admin.medical_centers.index') }}" class="menu-link">
+                                                <i class="menu-bullet menu-bullet-dot"><span></span></i>
+                                                <span class="menu-text">Medical Centers</span>
+                                            </a>
+                                        </li>
+
+                                        <!-- Blog Categories -->
+                                        <li class="menu-item {{ request()->routeIs('admin.blog.categories*') ? 'menu-item-active' : '' }}"
+                                            aria-haspopup="true">
+                                            <a href="{{ route('admin.blog.categories') }}" class="menu-link">
+                                                <i class="menu-bullet menu-bullet-dot"><span></span></i>
+                                                <span class="menu-text">Blog Categories</span>
+                                            </a>
+                                        </li>
+
+                                        <!-- Blogs -->
+                                        <li class="menu-item {{ request()->routeIs('admin.blogs*') ? 'menu-item-active' : '' }}"
+                                            aria-haspopup="true">
+                                            <a href="{{ route('admin.blogs.index') }}" class="menu-link">
+                                                <i class="menu-bullet menu-bullet-dot"><span></span></i>
+                                                <span class="menu-text">Blogs</span>
+                                            </a>
+                                        </li>
+
+                                        <!-- FAQs -->
+                                        <li class="menu-item {{ request()->routeIs('admin.faqs*') ? 'menu-item-active' : '' }}"
+                                            aria-haspopup="true">
+                                            <a href="{{ route('admin.faqs.page') }}" class="menu-link">
+                                                <i class="menu-bullet menu-bullet-dot"><span></span></i>
+                                                <span class="menu-text">FAQs</span>
+                                            </a>
+                                        </li>
+
+                                        <!-- Banners -->
+                                        <li class="menu-item {{ request()->routeIs('admin.banners*') ? 'menu-item-active' : '' }}"
+                                            aria-haspopup="true">
+                                            <a href="{{ route('admin.banners.index') }}" class="menu-link">
+                                                <i class="menu-bullet menu-bullet-dot"><span></span></i>
+                                                <span class="menu-text">Banners</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
                             </li>
 
-                            <!-- ========================================================= -->
-                            <!-- SECTION: SETTINGS -->
-                            <!-- ========================================================= -->
-                            <li class="menu-section">
-                                <h4 class="menu-text">Settings</h4>
-                                <i class="menu-icon ki ki-bold-more-hor icon-md"></i>
-                            </li>
-
-                            <!-- Banners -->
-                            <li class="menu-item {{ request()->routeIs('admin.banners*') ? 'menu-item-active' : '' }}"
-                                aria-haspopup="true">
-                                <a href="{{ route('admin.banners.index') }}" class="menu-link">
-                                    <span class="svg-icon menu-icon">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
-                                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                                                <rect x="0" y="0" width="24" height="24"/>
-                                                <rect fill="#000000" opacity="0.3" x="2" y="6" width="20" height="12" rx="2"/>
-                                                <rect fill="#000000" x="6" y="10" width="8" height="2" rx="1"/>
-                                                <rect fill="#000000" x="6" y="13" width="5" height="1.5" rx="0.75"/>
-                                            </g>
-                                        </svg>
-                                    </span>
-                                    <span class="menu-text">Banners</span>
-                                </a>
-                            </li>
-
-                            <!-- Website Settings -->
-                            <li class="menu-item {{ request()->routeIs('admin.settings*') ? 'menu-item-active' : '' }}"
-                                aria-haspopup="true">
-                                <a href="{{ route('admin.settings.index') }}" class="menu-link">
+                            <!-- Settings & System Dropdown -->
+                            <li class="menu-item menu-item-submenu {{ $settingsActive ? 'menu-item-open menu-item-here' : '' }}"
+                                aria-haspopup="true" data-menu-toggle="hover">
+                                <a href="javascript:;" class="menu-link menu-toggle">
                                     <span class="svg-icon menu-icon">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px"
                                             viewBox="0 0 24 24" version="1.1">
@@ -471,106 +658,72 @@
                                             </g>
                                         </svg>
                                     </span>
-                                    <span class="menu-text">Website Settings</span>
+                                    <span class="menu-text">Settings &amp; System</span>
+                                    <i class="menu-arrow"></i>
                                 </a>
+                                <div class="menu-submenu">
+                                    <i class="menu-arrow"></i>
+                                    <ul class="menu-subnav">
+                                        <li class="menu-item menu-item-parent" aria-haspopup="true">
+                                            <span class="menu-link">
+                                                <span class="menu-text">Settings &amp; System</span>
+                                            </span>
+                                        </li>
+
+                                        <!-- Appointment Fees -->
+                                        <li class="menu-item {{ request()->routeIs('admin.fees*') ? 'menu-item-active' : '' }}"
+                                            aria-haspopup="true">
+                                            <a href="{{ route('admin.fees.edit') }}" class="menu-link">
+                                                <i class="menu-bullet menu-bullet-dot"><span></span></i>
+                                                <span class="menu-text">Appointment Fees</span>
+                                            </a>
+                                        </li>
+
+                                        <!-- Payment Methods -->
+                                        <li class="menu-item {{ request()->routeIs('admin.payment.methods*') ? 'menu-item-active' : '' }}"
+                                            aria-haspopup="true">
+                                            <a href="{{ route('admin.payment.methods.index') }}" class="menu-link">
+                                                <i class="menu-bullet menu-bullet-dot"><span></span></i>
+                                                <span class="menu-text">Payment Methods</span>
+                                            </a>
+                                        </li>
+
+                                        <!-- Website Settings -->
+                                        <li class="menu-item {{ request()->routeIs('admin.settings*') ? 'menu-item-active' : '' }}"
+                                            aria-haspopup="true">
+                                            <a href="{{ route('admin.settings.index') }}" class="menu-link">
+                                                <i class="menu-bullet menu-bullet-dot"><span></span></i>
+                                                <span class="menu-text">Website Settings</span>
+                                            </a>
+                                        </li>
+
+                                        <!-- Traffic Analytics -->
+                                        <li class="menu-item {{ request()->routeIs('admin.analytics*') ? 'menu-item-active' : '' }}"
+                                            aria-haspopup="true">
+                                            <a href="{{ route('admin.analytics') }}" class="menu-link">
+                                                <i class="menu-bullet menu-bullet-dot"><span></span></i>
+                                                <span class="menu-text">Traffic Analytics</span>
+                                            </a>
+                                        </li>
+
+                                        <!-- Queue Monitor -->
+                                        <li class="menu-item {{ request()->routeIs('admin.queue.*') ? 'menu-item-active' : '' }}"
+                                            aria-haspopup="true">
+                                            <a href="{{ route('admin.queue.monitor') }}" class="menu-link">
+                                                <i class="menu-bullet menu-bullet-dot"><span></span></i>
+                                                <span class="menu-text">Queue Monitor</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
                             </li>
 
-                            <!-- Traffic Analytics -->
-                            <li class="menu-item {{ request()->routeIs('admin.analytics') ? 'menu-item-active' : '' }}"
-                                aria-haspopup="true">
-                                <a href="{{ route('admin.analytics') }}" class="menu-link">
-                                    <span class="svg-icon menu-icon">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px"
-                                            viewBox="0 0 24 24" version="1.1">
-                                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                                                <rect x="0" y="0" width="24" height="24"></rect>
-                                                <rect fill="#000000" opacity="0.3" x="13" y="4" width="3" height="16"
-                                                    rx="1.5"></rect>
-                                                <rect fill="#000000" x="8" y="9" width="3" height="11" rx="1.5"></rect>
-                                                <rect fill="#000000" x="18" y="11" width="3" height="9" rx="1.5"></rect>
-                                                <rect fill="#000000" x="3" y="13" width="3" height="7" rx="1.5"></rect>
-                                            </g>
-                                        </svg>
-                                    </span>
-                                    <span class="menu-text">Traffic Analytics</span>
-                                </a>
-                            </li>
-
-                            <!-- Queue Monitor -->
-                            <li class="menu-item {{ request()->routeIs('admin.queue.*') ? 'menu-item-active' : '' }}" aria-haspopup="true">
-                                <a href="{{ route('admin.queue.monitor') }}" class="menu-link">
-                                    <span class="svg-icon menu-icon">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
-                                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                                                <rect x="0" y="0" width="24" height="24"/>
-                                                <path d="M12,4 C14.209139,4 16,5.790861 16,8 C16,10.209139 14.209139,12 12,12 C9.790861,12 8,10.209139 8,8 C8,5.790861 9.790861,4 12,4 Z" fill="#000000"/>
-                                                <path d="M3.00289517,16.1115362 C3.00289517,14.1115362 7.44,12 12,12 C16.56,12 20.9971048,14.1115362 20.9971048,16.1115362 L20.9971048,20 L3.00289517,20 L3.00289517,16.1115362 Z" fill="#000000" opacity="0.3"/>
-                                            </g>
-                                        </svg>
-                                    </span>
-                                    <span class="menu-text">Queue Monitor</span>
-                                </a>
-                            </li>
-
-                            <!-- Payment Methods -->
-                            <li class="menu-item {{ request()->routeIs('admin.payment.methods*') ? 'menu-item-active' : '' }}"
-                                aria-haspopup="true">
-                                <a href="{{ route('admin.payment.methods.index') }}" class="menu-link">
-                                    <span class="svg-icon menu-icon">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px"
-                                            viewBox="0 0 24 24" version="1.1">
-                                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                                                <rect x="0" y="0" width="24" height="24" />
-                                                <rect fill="#000000" opacity="0.3" x="2" y="5" width="20" height="14"
-                                                    rx="2" />
-                                                <rect fill="#000000" x="2" y="8" width="20" height="3" />
-                                                <rect fill="#000000" opacity="0.3" x="16" y="14" width="4" height="2"
-                                                    rx="1" />
-                                            </g>
-                                        </svg>
-                                    </span>
-                                    <span class="menu-text">Payment Methods</span>
-                                </a>
-                            </li>
-
-                            <!-- Appointment Fees -->
-                            <li class="menu-item {{ request()->routeIs('admin.fees*') ? 'menu-item-active' : '' }}"
-                                aria-haspopup="true">
-                                <a href="{{ route('admin.fees.edit') }}" class="menu-link">
-                                    <span class="svg-icon menu-icon">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px"
-                                            viewBox="0 0 24 24" version="1.1">
-                                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                                                <rect x="0" y="0" width="24" height="24" />
-                                                <rect fill="#000000" opacity="0.3" x="2" y="6" width="20" height="12"
-                                                    rx="2" />
-                                                <circle fill="#000000" cx="12" cy="12" r="3" />
-                                            </g>
-                                        </svg>
-                                    </span>
-                                    <span class="menu-text">Appointment Fees</span>
-                                </a>
-                            </li>
-
-                            <!-- FAQs -->
-                            <li class="menu-item {{ request()->routeIs('admin.faqs*') ? 'menu-item-active' : '' }}"
-                                aria-haspopup="true">
-                                <a href="{{ route('admin.faqs.page') }}" class="menu-link">
-                                    <span class="svg-icon menu-icon">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px"
-                                            viewBox="0 0 24 24" version="1.1">
-                                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                                                <rect x="0" y="0" width="24" height="24" />
-                                                <path
-                                                    d="M16,15.6315789 L16,12 C16,10.3431458 14.6568542,9 13,9 L6.16183229,9 L6.16183229,5.52631579 C6.16183229,4.13107011 7.29290239,3 8.68814808,3 L20.4776219,3 C21.8728676,3 23.0039377,4.13107011 23.0039377,5.52631579 L23.0039377,13.1052632 C23.0039377,14.5005089 21.8728676,15.6315789 20.4776219,15.6315789 L16,15.6315789 Z"
-                                                    fill="#000000" />
-                                                <rect fill="#000000" opacity="0.3" x="2" y="9" width="15" height="12"
-                                                    rx="2" />
-                                            </g>
-                                        </svg>
-                                    </span>
-                                    <span class="menu-text">FAQs</span>
-                                </a>
+                            <!-- ========================================================= -->
+                            <!-- SECTION: ACCOUNT -->
+                            <!-- ========================================================= -->
+                            <li class="menu-section">
+                                <h4 class="menu-text">Account</h4>
+                                <i class="menu-icon ki ki-bold-more-hor icon-md"></i>
                             </li>
 
                             <!-- My Profile -->
