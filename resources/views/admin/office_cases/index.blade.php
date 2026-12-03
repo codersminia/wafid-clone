@@ -324,6 +324,7 @@
                             </div>
                             <div class="case-date-presets">
                                 <button type="button" class="case-preset-btn" data-preset="today">Today</button>
+                                <button type="button" class="case-preset-btn" data-preset="tomorrow">Tomorrow</button>
                                 <button type="button" class="case-preset-btn" data-preset="yesterday">Yesterday</button>
                                 <button type="button" class="case-preset-btn" data-preset="week">This Week</button>
                                 <button type="button" class="case-preset-btn" data-preset="month">This Month</button>
@@ -666,6 +667,10 @@
 
                 if (preset === 'today') {
                     from = to = formatLocalDate(now);
+                } else if (preset === 'tomorrow') {
+                    var tom = new Date(now);
+                    tom.setDate(now.getDate() + 1);
+                    from = to = formatLocalDate(tom);
                 } else if (preset === 'yesterday') {
                     var yest = new Date(now);
                     yest.setDate(now.getDate() - 1);
