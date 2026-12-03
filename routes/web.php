@@ -5,6 +5,8 @@ use App\Http\Controllers\PublicController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\AnalyticsController;
+use App\Http\Controllers\OfficeCaseController;
+use App\Http\Controllers\OfficeAgentController;
 
 /*
 |--------------------------------------------------------------------------
@@ -123,6 +125,29 @@ Route::middleware('guest')->group(function () {
 Route::prefix('admin')->middleware(['auth', 'is_admin'])->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminController::class, 'index'])->name('dashboard');
     Route::post('/logout', [AdminController::class, 'logout'])->name('logout');
+
+    // Office Cases (Manual Workspace)
+    Route::prefix('office-cases')->name('office_cases.')->group(function () {
+        Route::get('/', [OfficeCaseController::class, 'index'])->name('index');
+        Route::get('/data', [OfficeCaseController::class, 'data'])->name('data');
+        Route::get('/create', [OfficeCaseController::class, 'create'])->name('create');
+        Route::post('/store', [OfficeCaseController::class, 'store'])->name('store');
+        Route::get('/{id}/edit', [OfficeCaseController::class, 'edit'])->name('edit');
+        Route::post('/{id}/update', [OfficeCaseController::class, 'update'])->name('update');
+        Route::post('/{id}/settle-dues', [OfficeCaseController::class, 'settleDues'])->name('settle_dues');
+        Route::post('/{id}/receive-payment', [OfficeCaseController::class, 'receivePayment'])->name('receive_payment');
+        Route::delete('/{id}', [OfficeCaseController::class, 'destroy'])->name('destroy');
+    });
+
+    // Office Agents (Assigned To & Running Dues)
+    Route::prefix('office-agents')->name('office_agents.')->group(function () {
+        Route::get('/', [OfficeAgentController::class, 'index'])->name('index');
+        Route::post('/store', [OfficeAgentController::class, 'store'])->name('store');
+        Route::post('/quick-store', [OfficeAgentController::class, 'quickStore'])->name('quick_store');
+        Route::post('/{id}/update', [OfficeAgentController::class, 'update'])->name('update');
+        Route::post('/{id}/adjust-balance', [OfficeAgentController::class, 'adjustBalance'])->name('adjust_balance');
+        Route::delete('/{id}', [OfficeAgentController::class, 'destroy'])->name('destroy');
+    });
 
     Route::get('/analytics', [AnalyticsController::class, 'index'])->name('analytics');
     Route::get('/analytics/visitors/data', [AnalyticsController::class, 'visitorsData'])->name('analytics.visitors.data');
