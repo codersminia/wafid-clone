@@ -8,6 +8,7 @@ use App\Models\OfficeCase;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
@@ -283,6 +284,13 @@ class OfficeCaseController extends Controller
             optional($officeCase->test_date)->format('Y-m-d') !== ($validated['test_date'] ?? null)
         ) {
             $validated['test_reminder_sent_at'] = null;
+        }
+        if (
+            array_key_exists('appointment_date', $validated) &&
+            optional($officeCase->appointment_date)->format('Y-m-d') !== ($validated['appointment_date'] ?? null) &&
+            Schema::hasColumn('office_cases', 'appointment_reminder_sent_at')
+        ) {
+            $validated['appointment_reminder_sent_at'] = null;
         }
 
         DB::transaction(function () use ($officeCase, $validated) {

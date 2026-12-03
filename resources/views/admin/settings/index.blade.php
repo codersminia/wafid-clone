@@ -166,6 +166,49 @@
                                                 booked.</span>
                                         </div>
                                     </div>
+
+                                    <div class="separator separator-dashed my-7"></div>
+
+                                    <div class="mb-5">
+                                        <h5 class="text-dark font-weight-bold mb-1">Office Case Email Reminders</h5>
+                                        <p class="text-muted mb-0">
+                                            Automatically send reminder emails <strong>1 day before</strong> (and catch up any unsent
+                                            <strong>same-day</strong> reminders first) for Wafid Repeat Date, NAVTTC Test Date, and Tasheer Appointment Date.
+                                        </p>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label class="col-3 col-form-label">Auto Reminders</label>
+                                        <div class="col-9">
+                                            @php $reminderEnabled = ($settings['office_reminder_enabled'] ?? '1') !== '0'; @endphp
+                                            <select class="form-control" name="office_reminder_enabled" style="max-width: 240px;">
+                                                <option value="1" {{ $reminderEnabled ? 'selected' : '' }}>Enabled (Today + 1 Day Before)</option>
+                                                <option value="0" {{ !$reminderEnabled ? 'selected' : '' }}>Disabled</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label class="col-3 col-form-label">Reminder Emails</label>
+                                        <div class="col-9">
+                                            <input class="form-control" type="text" name="office_reminder_emails"
+                                                value="{{ $settings['office_reminder_emails'] ?? '' }}"
+                                                placeholder="Leave empty to use Notification Emails above" />
+                                            <span class="form-text text-muted">
+                                                Optional comma-separated emails for Office Case reminders. If left empty,
+                                                <strong>Notification Emails</strong> above will be used.
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label class="col-3 col-form-label">Daily Send Time</label>
+                                        <div class="col-9">
+                                            <input class="form-control" type="time" name="office_reminder_time"
+                                                value="{{ $settings['office_reminder_time'] ?? '09:00' }}"
+                                                style="max-width: 180px;" />
+                                            <span class="form-text text-muted">
+                                                Time of day ({{ config('app.timezone') }}) to queue 1-day-before reminder emails.
+                                            </span>
+                                        </div>
+                                    </div>
                                     <div class="form-group row">
                                         <label class="col-3 col-form-label">Phone Number</label>
                                         <div class="col-9">

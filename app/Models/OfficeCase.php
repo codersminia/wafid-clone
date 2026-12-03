@@ -52,19 +52,21 @@ class OfficeCase extends Model
         'notes',
         'repeat_reminder_sent_at',
         'test_reminder_sent_at',
+        'appointment_reminder_sent_at',
     ];
 
     protected $casts = [
-        'advance_amount'          => 'decimal:2',
-        'remaining_amount'        => 'decimal:2',
-        'assigned_to_dues'        => 'decimal:2',
-        'settled_dues'            => 'decimal:2',
-        'case_book_date'          => 'date',
-        'repeat_date'             => 'date',
-        'test_date'               => 'date',
-        'appointment_date'        => 'date',
-        'repeat_reminder_sent_at' => 'datetime',
-        'test_reminder_sent_at'   => 'datetime',
+        'advance_amount'               => 'decimal:2',
+        'remaining_amount'             => 'decimal:2',
+        'assigned_to_dues'             => 'decimal:2',
+        'settled_dues'                 => 'decimal:2',
+        'case_book_date'               => 'date',
+        'repeat_date'                  => 'date',
+        'test_date'                    => 'date',
+        'appointment_date'             => 'date',
+        'repeat_reminder_sent_at'      => 'datetime',
+        'test_reminder_sent_at'        => 'datetime',
+        'appointment_reminder_sent_at' => 'datetime',
     ];
 
     public function getServiceLabelAttribute(): string
