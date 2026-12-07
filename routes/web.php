@@ -7,6 +7,7 @@ use App\Http\Controllers\SettingController;
 use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\OfficeCaseController;
 use App\Http\Controllers\OfficeAgentController;
+use App\Http\Controllers\PersonalVaultController;
 
 /*
 |--------------------------------------------------------------------------
@@ -147,6 +148,32 @@ Route::prefix('admin')->middleware(['auth', 'is_admin'])->name('admin.')->group(
         Route::post('/{id}/update', [OfficeAgentController::class, 'update'])->name('update');
         Route::post('/{id}/adjust-balance', [OfficeAgentController::class, 'adjustBalance'])->name('adjust_balance');
         Route::delete('/{id}', [OfficeAgentController::class, 'destroy'])->name('destroy');
+    });
+
+    // Owner Personal Vault (Owner-only + PIN locked)
+    Route::prefix('personal-vault')->middleware('is_owner')->name('personal_vault.')->group(function () {
+        Route::get('/setup-pin', [PersonalVaultController::class, 'showSetupPin'])->name('setup_pin');
+        Route::post('/setup-pin', [PersonalVaultController::class, 'setupPin'])->name('setup_pin.store');
+        Route::get('/unlock', [PersonalVaultController::class, 'showUnlock'])->name('unlock');
+        Route::post('/unlock', [PersonalVaultController::class, 'unlock'])->name('unlock.submit');
+        Route::post('/reset-pin', [PersonalVaultController::class, 'resetPin'])->name('reset_pin');
+
+        Route::middleware('vault_unlocked')->group(function () {
+            Route::get('/', [PersonalVaultController::class, 'index'])->name('index');
+            Route::get('/create', [PersonalVaultController::class, 'create'])->name('create');
+            Route::post('/store', [PersonalVaultController::class, 'store'])->name('store');
+            Route::get('/change-pin', [PersonalVaultController::class, 'showChangePin'])->name('change_pin.form');
+            Route::post('/change-pin', [PersonalVaultController::class, 'changePin'])->name('change_pin');
+            Route::post('/lock', [PersonalVaultController::class, 'lock'])->name('lock');
+            Route::delete('/settlements/{settlementId}', [PersonalVaultController::class, 'destroySettlement'])->name('settlements.destroy');
+            Route::get('/settlements/{settlementId}/receipt', [PersonalVaultController::class, 'settlementReceipt'])->name('settlement_receipt');
+            Route::get('/{id}/edit', [PersonalVaultController::class, 'edit'])->name('edit');
+            Route::post('/{id}/update', [PersonalVaultController::class, 'update'])->name('update');
+            Route::get('/{id}/settle', [PersonalVaultController::class, 'showSettle'])->name('settle.form');
+            Route::post('/{id}/settle', [PersonalVaultController::class, 'settle'])->name('settle');
+            Route::get('/{id}/receipt', [PersonalVaultController::class, 'receipt'])->name('receipt');
+            Route::delete('/{id}', [PersonalVaultController::class, 'destroy'])->name('destroy');
+        });
     });
 
     Route::get('/analytics', [AnalyticsController::class, 'index'])->name('analytics');

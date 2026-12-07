@@ -32,6 +32,7 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'vault_pin',
     ];
 
     /**
@@ -42,5 +43,12 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
+        'is_admin' => 'boolean',
+        'is_owner' => 'boolean',
     ];
+
+    public function personalVaultEntries()
+    {
+        return $this->hasMany(PersonalVaultEntry::class, 'user_id');
+    }
 }
