@@ -202,7 +202,7 @@
                                         <label class="col-3 col-form-label">Daily Send Time</label>
                                         <div class="col-9">
                                             <input class="form-control" type="time" name="office_reminder_time"
-                                                value="{{ $settings['office_reminder_time'] ?? '09:00' }}"
+                                                value="{{ $settings['office_reminder_time'] ?? '15:00' }}"
                                                 style="max-width: 180px;" />
                                             <span class="form-text text-muted">
                                                 Time of day ({{ config('app.timezone') }}) to queue 1-day-before reminder emails.

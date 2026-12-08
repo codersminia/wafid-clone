@@ -126,9 +126,9 @@ class SendOfficeCaseReminders extends Command
      */
     protected function hasReachedDailyTime(Carbon $now, string $timezone): bool
     {
-        $configuredTime = trim((string) Setting::get('office_reminder_time', '09:00'));
+        $configuredTime = trim((string) Setting::get('office_reminder_time', '15:00'));
         if (!preg_match('/^\d{2}:\d{2}$/', $configuredTime)) {
-            $configuredTime = '09:00';
+            $configuredTime = '15:00';
         }
 
         $scheduledToday = Carbon::createFromFormat('Y-m-d H:i', $now->format('Y-m-d') . ' ' . $configuredTime, $timezone);
