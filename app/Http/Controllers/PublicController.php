@@ -31,6 +31,7 @@ use App\Models\BlogCategory;
 use App\Models\Testimonial;
 use App\Models\WhatsappTrack;
 use App\Models\VisitorLog;
+use App\Services\BotDetector;
 use App\Services\NotificationService;
 
 class PublicController extends Controller
@@ -67,6 +68,10 @@ class PublicController extends Controller
 
     public function trackWhatsapp(Request $request)
     {
+        if (BotDetector::isBotRequest($request)) {
+            return response()->json(['status' => 'bot_ignored']);
+        }
+
         $ip = $request->ip();
         $location = $this->getGeoLocation($ip);
 
@@ -87,6 +92,10 @@ class PublicController extends Controller
         // Don't track if the user is already logged in as admin to keep data clean
         if (auth()->check()) {
             return response()->json(['status' => 'admin_ignored']);
+        }
+
+        if (BotDetector::isBotRequest($request)) {
+            return response()->json(['status' => 'bot_ignored']);
         }
 
         $ip = $request->ip();

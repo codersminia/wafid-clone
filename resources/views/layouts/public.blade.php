@@ -382,11 +382,36 @@
             });
         });
 
-        // 2. Visitor Tracking (Trigger on load after a short delay)
-        window.addEventListener('load', function () {
-            setTimeout(function () {
+        // 2. Visitor Tracking (Ignore headless/automation bots & wait for real human interaction)
+        (function () {
+            if (navigator.webdriver) return;
+
+            var ua = navigator.userAgent || '';
+            if (!ua || /bot|crawl|spider|slurp|headless|phantom|playwright|puppeteer|selenium|lighthouse|pagespeed|gtmetrix|pingdom|uptimerobot/i.test(ua)) {
+                return;
+            }
+            if (!navigator.languages || navigator.languages.length === 0) {
+                return;
+            }
+            if (window.outerWidth === 0 && window.outerHeight === 0) {
+                return;
+            }
+
+            var tracked = false;
+            var interacted = false;
+
+            var sendVisit = function () {
+                if (tracked || document.visibilityState === 'hidden') return;
+                tracked = true;
+
+                ['pointerdown', 'touchstart', 'keydown', 'scroll', 'mousemove'].forEach(function (evt) {
+                    window.removeEventListener(evt, onInteract, true);
+                });
+                document.removeEventListener('visibilitychange', onVisible);
+
                 fetch("{{ route('track.visitor') }}", {
                     method: "POST",
+                    keepalive: true,
                     headers: {
                         "X-CSRF-TOKEN": "{{ csrf_token() }}",
                         "Content-Type": "application/json",
@@ -396,9 +421,26 @@
                         page_url: window.location.href,
                         referrer: document.referrer
                     })
+                }).catch(function () {});
+            };
+
+            var onInteract = function () {
+                interacted = true;
+                sendVisit();
+            };
+            var onVisible = function () {
+                if (interacted && document.visibilityState === 'visible') {
+                    sendVisit();
+                }
+            };
+
+            window.addEventListener('load', function () {
+                ['pointerdown', 'touchstart', 'keydown', 'scroll', 'mousemove'].forEach(function (evt) {
+                    window.addEventListener(evt, onInteract, { passive: true, capture: true, once: true });
                 });
-            }, 1000); // 1s delay to ensure accurate metrics
-        });
+                document.addEventListener('visibilitychange', onVisible);
+            });
+        })();
     </script>
 
     @stack('scripts')
