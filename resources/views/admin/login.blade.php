@@ -85,9 +85,20 @@
 
                             <!-- Password -->
                             <div class="form-group">
-                                <input class="form-control form-control-solid h-auto py-5 px-6 @error('password') is-invalid @enderror" type="password" placeholder="Password" name="password" autocomplete="off"/>
+                                <div class="position-relative">
+                                    <input id="loginPasswordInput"
+                                        class="form-control form-control-solid h-auto py-5 px-6 @error('password') is-invalid @enderror"
+                                        style="padding-right: 48px !important;"
+                                        type="password" placeholder="Password" name="password" autocomplete="off"/>
+                                    <button type="button" id="toggleLoginPassword"
+                                        aria-label="Show password" aria-pressed="false"
+                                        title="Show / Hide Password"
+                                        style="position: absolute; top: 50%; right: 14px; transform: translateY(-50%); background: transparent; border: 0; padding: 6px; color: #7e8299; cursor: pointer; line-height: 1;">
+                                        <i class="fas fa-eye" style="font-size: 16px;"></i>
+                                    </button>
+                                </div>
                                 @error('password')
-                                    <div class="invalid-feedback">{{ $message }}</div>
+                                    <div class="invalid-feedback d-block">{{ $message }}</div>
                                 @enderror
                             </div>
 
@@ -155,7 +166,20 @@
             var signinForm = $('.login-signin');
             var forgotForm = $('.login-forgot');
 
-            // 1. Handle Sign In Submit
+            // 1. Toggle Password Visibility
+            $('#toggleLoginPassword').on('click', function() {
+                var $input = $('#loginPasswordInput');
+                var $icon = $(this).find('i');
+                var isHidden = $input.attr('type') === 'password';
+
+                $input.attr('type', isHidden ? 'text' : 'password');
+                $icon.toggleClass('fa-eye', !isHidden).toggleClass('fa-eye-slash', isHidden);
+                $(this)
+                    .attr('aria-pressed', isHidden ? 'true' : 'false')
+                    .attr('aria-label', isHidden ? 'Hide password' : 'Show password');
+            });
+
+            // 2. Handle Sign In Submit
             $('#kt_login_signin_submit').on('click', function(e) {
                 e.preventDefault();
                 $('#kt_login_signin_form').submit(); 

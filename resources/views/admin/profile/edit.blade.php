@@ -118,11 +118,19 @@
                                 <div class="form-group row mb-lg-4">
                                     <label class="col-lg-3 col-form-label text-lg-right mb-1 mb-lg-0">New Password</label>
                                     <div class="col-lg-6">
-                                        <input type="password" name="password"
-                                            class="form-control @error('password') is-invalid @enderror" required
-                                            placeholder="New password" />
+                                        <div class="position-relative">
+                                            <input type="password" name="password" id="profileNewPassword"
+                                                class="form-control @error('password') is-invalid @enderror"
+                                                style="padding-right: 44px !important;" required
+                                                placeholder="New password" />
+                                            <button type="button" class="js-toggle-password" data-target="#profileNewPassword"
+                                                aria-label="Show password" aria-pressed="false" title="Show / Hide Password"
+                                                style="position: absolute; top: 50%; right: 10px; transform: translateY(-50%); background: transparent; border: 0; padding: 6px; color: #7e8299; cursor: pointer; line-height: 1;">
+                                                <i class="fas fa-eye" style="font-size: 15px;"></i>
+                                            </button>
+                                        </div>
                                         @error('password')
-                                            <div class="invalid-feedback">{{ $message }}</div>
+                                            <div class="invalid-feedback d-block">{{ $message }}</div>
                                         @enderror
                                     </div>
                                 </div>
@@ -131,8 +139,16 @@
                                     <label class="col-lg-3 col-form-label text-lg-right mb-1 mb-lg-0">Confirm
                                         Password</label>
                                     <div class="col-lg-6">
-                                        <input type="password" required name="password_confirmation" class="form-control"
-                                            placeholder="Verify password" />
+                                        <div class="position-relative">
+                                            <input type="password" required name="password_confirmation" id="profileConfirmPassword"
+                                                class="form-control" style="padding-right: 44px !important;"
+                                                placeholder="Verify password" />
+                                            <button type="button" class="js-toggle-password" data-target="#profileConfirmPassword"
+                                                aria-label="Show password" aria-pressed="false" title="Show / Hide Password"
+                                                style="position: absolute; top: 50%; right: 10px; transform: translateY(-50%); background: transparent; border: 0; padding: 6px; color: #7e8299; cursor: pointer; line-height: 1;">
+                                                <i class="fas fa-eye" style="font-size: 15px;"></i>
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -160,6 +176,18 @@
         var avatar = new KTImageInput('kt_profile_avatar');
 
         $(document).ready(function () {
+            $('.js-toggle-password').on('click', function () {
+                var $btn = $(this);
+                var $input = $($btn.data('target'));
+                var $icon = $btn.find('i');
+                var isHidden = $input.attr('type') === 'password';
+
+                $input.attr('type', isHidden ? 'text' : 'password');
+                $icon.toggleClass('fa-eye', !isHidden).toggleClass('fa-eye-slash', isHidden);
+                $btn.attr('aria-pressed', isHidden ? 'true' : 'false')
+                    .attr('aria-label', isHidden ? 'Hide password' : 'Show password');
+            });
+
             var $firstError = $('.is-invalid').first();
 
             if ($firstError.length > 0) {
