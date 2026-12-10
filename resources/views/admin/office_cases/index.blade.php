@@ -211,13 +211,13 @@
                 <div class="row mb-6">
                     <div class="col-xl-3 col-sm-6 mb-4 mb-xl-0">
                         <div class="case-stat-card">
-                            <div class="case-stat-label">Total Cases</div>
-                            <div class="case-stat-value text-dark">{{ number_format($stats['total_cases']) }}</div>
+                            <div class="case-stat-label">Total Amount</div>
+                            <div class="case-stat-value text-dark">{{ number_format($stats['total_amount'], 0) }}</div>
                         </div>
                     </div>
                     <div class="col-xl-3 col-sm-6 mb-4 mb-xl-0">
                         <div class="case-stat-card">
-                            <div class="case-stat-label">Customer Advance</div>
+                            <div class="case-stat-label">Customer Paid</div>
                             <div class="case-stat-value text-success">{{ number_format($stats['total_advance'], 0) }}</div>
                         </div>
                     </div>

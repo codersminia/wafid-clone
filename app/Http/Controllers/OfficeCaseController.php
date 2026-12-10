@@ -45,10 +45,14 @@ class OfficeCaseController extends Controller
             $agentNet = (float) OfficeAgent::where('is_active', true)->sum('net_balance');
         }
 
+        $totalAdvance = (float) (clone $baseQuery)->sum('advance_amount');
+        $totalRemaining = (float) (clone $baseQuery)->sum('remaining_amount');
+
         $stats = [
             'total_cases'      => (clone $baseQuery)->count(),
-            'total_advance'    => (float) (clone $baseQuery)->sum('advance_amount'),
-            'total_remaining'  => (float) (clone $baseQuery)->sum('remaining_amount'),
+            'total_amount'     => $totalAdvance + $totalRemaining,
+            'total_advance'    => $totalAdvance,
+            'total_remaining'  => $totalRemaining,
             'agent_receivable' => $agentReceivable,
             'agent_payable'    => $agentPayable,
             'agent_net'        => $agentNet,
